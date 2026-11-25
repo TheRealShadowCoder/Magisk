@@ -53,7 +53,7 @@ case "$1" in
     [[ "$count" -eq 1 ]] || {
       echo "ERROR: expected exactly one APK signing identity" >&2; exit 1;
     }
-    digest="$(sed -nE 's/^Signer #1 certificate SHA-256 digest: ([[:xdigit:]]{64})$/\1/p' "$report" | head -n 1)"
+    digest="$(sed -nE 's/^(Signer #[0-9]+ |V[0-9]+ Signer: )certificate SHA-256 digest: ([[:xdigit:]]{64})$/\2/p' "$report" | head -n 1)"
     check_cert "$digest"
     echo "FXGA signed APK certificate verified. This APK may be published."
     ;;
