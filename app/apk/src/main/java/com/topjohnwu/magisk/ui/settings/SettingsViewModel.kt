@@ -211,12 +211,11 @@ class SettingsViewModel : BaseViewModel() {
 
     fun toggleZygisk(enabled: Boolean) {
         FxgaTelemetry.event("settings.toggleZygisk")
-        // Always-on normal boot policy; native code retains Safe Mode.
-        Config.zygisk = true
-        val isMismatch = !Info.isZygiskEnabled
+        Config.zygisk = enabled
+        val isMismatch = enabled != Info.isZygiskEnabled
         _uiState.update {
             it.copy(
-                zygiskEnabled = true,
+                zygiskEnabled = enabled,
                 isZygiskPendingReboot = isMismatch,
             )
         }

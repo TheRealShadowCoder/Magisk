@@ -489,12 +489,19 @@ private fun MagiskSection(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
             )
 
-            // FXGA: the daemon enables Zygisk at normal boot; no off toggle.
-            SettingsArrow(
+            SettingsDropdown(
                 title = stringResource(CoreR.string.zygisk),
-                summary = if (Info.isZygiskEnabled) "Always on · active this boot"
-                    else "Always on · inactive this boot (check diagnostics)",
-                onClick = onOpenCompatibility
+                items = listOf(
+                    stringResource(CoreR.string.settings_zygisk_always_on),
+                    stringResource(CoreR.string.settings_zygisk_always_off)
+                ),
+                selectedIndex = if (uiState.zygiskEnabled) 0 else 1,
+                summary = stringResource(
+                    if (uiState.isZygiskPendingReboot) CoreR.string.reboot_apply_change
+                    else if (uiState.zygiskEnabled) CoreR.string.settings_zygisk_always_on
+                    else CoreR.string.settings_zygisk_always_off
+                ),
+                onSelectedIndexChange = { onToggleZygisk(it == 0) }
             )
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 16.dp),

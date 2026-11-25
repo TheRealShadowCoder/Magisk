@@ -5,6 +5,7 @@ on:
     branches:
       - custom-v32-hide
       - feature/fxga-module-settings-a17
+      - feature/zygisk-always-toggle
   workflow_dispatch:
 
 concurrency:
@@ -43,7 +44,7 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > signing.jks
           chmod 600 signing.jks
           bash scripts/fxga/verify-release-signer.sh keystore
-          printf 'version=32.0-fxga\nabiList=armeabi-v7a,arm64-v8a\noutdir=out\nkeyStore=signing.jks\nkeyStorePass=%s\nkeyAlias=%s\nkeyPass=%s\n' "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > config.prop
+          printf 'version=32.1-fxga\nabiList=armeabi-v7a,arm64-v8a\noutdir=out\nkeyStore=signing.jks\nkeyStorePass=%s\nkeyAlias=%s\nkeyPass=%s\n' "$STORE_PASS" "$KEY_ALIAS" "$KEY_PASS" > config.prop
           chmod 600 config.prop
           echo "FXGA_BUILD_MODE=release" >> "$GITHUB_ENV"
 
@@ -86,7 +87,7 @@ jobs:
       - name: Upload verified FXGA release outputs
         uses: actions/upload-artifact@v7
         with:
-          name: magisk-fxga-v32-release
+          name: magisk-fxga-v32.1-release
           path: out/**
           if-no-files-found: error
           retention-days: 14
